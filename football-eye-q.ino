@@ -1,23 +1,17 @@
 #include <Arduino.h>
 #include <esp_cpu.h>
-#include <ESPAsyncWebServer.h>
-#include <AsyncTCP.h>
-#include <FastLED.h>
 #include "src/SystemSettings.h"
 #include "src/storage/FileStorage.h"
 #include "src/wifiManager/WifiManager.h"
 #include "src/webServer/FeqWebServer.h"
-
-
-#define DATA_PIN 48 // GPIO38 on ESP32-S3 dev board
-#define NUM_LEDS 1  // Number of LEDs in your strip (set it to the actual number of LEDs in your strip)
+#include "src/LedStrip/LedStrip.h"
 
 FeqWebServer webServer;
 FileStorage fileStorage;
-CRGB leds[NUM_LEDS];
+LedStrip ledStrip;
 
 
-bool isDeviceProvisioned(CredentialsType* cred){
+static bool isDeviceProvisioned(CredentialsType* cred){
 
   return ( cred == nullptr || 
           strcmp(cred->ssid,SSID_PLACE_HOLDER_STR) || 
@@ -25,15 +19,20 @@ bool isDeviceProvisioned(CredentialsType* cred){
 
 }
 
-void setup(void){
+static void setDeviceMcuSpeed(void){
 
-  Serial.begin(USB_SERIAL_PORT_BAUD_RATE);
   setCpuFrequencyMhz(ESP32_CLOCK_SPEED_WIFI_BLE);
   Serial.print("Current CPU Frequency: ");
   Serial.print(getCpuFrequencyMhz());
   Serial.println(" MHz");
+
+}
+
+void setup(void){
+
+  Serial.begin(USB_SERIAL_PORT_BAUD_RATE);
   fileStorage.init();
-  FastLED.addLeds<WS2812, DATA_PIN, GRB>(leds, NUM_LEDS);
+  ledStrip.init();
   CredentialsType* cred = fileStorage.getCredentials();
   if(isDeviceProvisioned(cred)){
       Serial.println("Device has been provisioned with: ");
@@ -50,27 +49,4 @@ void setup(void){
   
 }
 
-void loop(void){
-
-
-
-  // delay(1000);
-  // //digitalWrite(BUILTIN_LED, !digitalRead(BUILTIN_LED));
-  // //Serial.println("Hey Hey Led ...");
-  // //Define your color sequence in an array
-  // CRGB colorSequence[] = {
-  //   CRGB::Red,    // First color (Red)
-  //   CRGB::Green,  // Second color (Green)
-  //   CRGB::Blue,   // Third color (Blue)
-  //   CRGB(255, 128, 0)  // Fourth color (Orange)
-  // };
-
-  // int numColors = sizeof(colorSequence) / sizeof(CRGB);
-
-  // for (int i = 0; i < numColors; i++) {
-  //   leds[0] = colorSequence[i];
-  //   FastLED.show();
-  //   delay(200); 
-  // }
-
-}
+void loop(void){}
