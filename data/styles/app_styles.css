@@ -1,62 +1,146 @@
-body {
-  background-color: #111;
-  color: #fff;
-  font-family: Arial, sans-serif;
-}
-
-.container {
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 20px;
-}
-
-header {
+html {
+  font-family: Arial, Helvetica, sans-serif;
+  display: inline-block;
   text-align: center;
-  margin-bottom: 20px;
+  background-color: #282d3a; /* Dark background color */
+  color: #d4d4d4; /* Light text color */
 }
 
-main {
-  display: flex;
-  flex-direction: column;
+.top-nav {
+  overflow: hidden;
+  background-color: #373d4f;
+  height: 60px;
+  width: 100%;
+  display: flex; /* Add flex container */
+  align-items: center; /* Center items vertically */
+  justify-content: center; /* Center items horizontally (optional, if needed) */
+  font-size: 20px;
 }
 
-.pattern {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-  padding: 10px;
-  background-color: #222;
-  border-radius: 5px;
-}
-
-.pattern h2 {
-  margin: 0;
-}
-
-button {
-  background-color: #444;
-  color: #fff;
-  border: none;
-  padding: 5px 10px;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-button:hover {
-  background-color: #555;
-}
-
-footer {
+.bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
-  padding: 10px;
-  background-color: #222;
+  background-color: #373d4f;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 0; /* Optional: Add some padding to the buttons for better visual appearance */
 }
 
-.bottom-navigation {
+#patterns-btn {
+  background-color: #2196f3;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 20px;
+  cursor: pointer;
+  width: 100%; /* Set the width to 100% */
+  transition: background-color 0.6s; /* Add a transition effect for smoother change */
+}
+
+#settings-btn {
+  background-color: #dc2d5d;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 20px;
+  cursor: pointer;
+  width: 100%; /* Set the width to 100% */
+  transition: background-color 0.6s; /* Add a transition effect for smoother change */
+}
+
+#settings-btn:hover {
+  background-color: #101fed;
+}
+
+#settings-btn.active {
+  background-color: #00fff2; /* Add the desired background color when the button is clicked */
+}
+
+#patterns-btn:hover {
+  background-color: #101fed;
+}
+
+#patterns-btn.active {
+  background-color: #00fff2; /* Add the desired background color when the button is clicked */
+}
+
+#table-container {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  align-items: center;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 2px solid #807777;
+}
+
+td {
+  border: 2px solid #ebdcdc;
+  padding: 10px;
+  font-size: 30px;
+}
+
+@media (min-width: 768px) {
+  td:nth-child(2) {
+    width: 30%;
+  }
+}
+
+.slider-toggle {
+  width: 100px; /* Set the desired width */
+  height: 35px; /* Set the desired height */
+  border: 2px solid #817474;
+}
+
+/* Default state (OFF) */
+.slider-toggle {
+  background-color: rgb(186, 13, 13); /* Set the desired OFF color */
+}
+
+/* Checked state (ON) */
+.slider-toggle:checked {
+  background-color: rgb(13, 156, 13); /* Set the desired ON color */
+}
+
+.slider-toggle {
+  /* ... your other styles ... */
+  position: relative;
+  border-radius: 30px; /* Set a value to make it round */
+  transition: background-color 0.7s ease; /* Add a smooth transition effect */
+}
+
+/* Hide the default checkbox */
+.slider-toggle {
+  /* ... your other styles ... */
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  justify-content: center; /* Center content horizontally */
+  align-items: center; /* Center content vertically */
+}
+
+/* Define the appearance of the slider when it's OFF */
+.slider-toggle::before {
+  content: "OFF"; /* Set the text to be displayed when OFF */
+  position: absolute;
+  left: 10px;
+  color: #c2bebe;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Define the appearance of the slider when it's ON */
+.slider-toggle:checked::before {
+  content: "ON"; /* Set the text to be displayed when ON */
+  content: "ON"; /* Set the text to be displayed when ON */
+  left: auto;
+  right: 10px;
+  color: #050202;
+  font-size: 14px;
+  font-weight: bold;
 }

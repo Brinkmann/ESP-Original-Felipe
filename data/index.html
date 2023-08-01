@@ -8,30 +8,19 @@
     <link rel="icon" type="image/x-icon" href="assets/app_icon.ico" />
   </head>
   <body>
-    <div class="container">
-      <header>
-        <h1>LED Patterns</h1>
-      </header>
-      <main>
-        <div class="pattern">
-          <h2>Pattern 1</h2>
-          <button class="start-btn">Start</button>
-          <button class="stop-btn">Stop</button>
-        </div>
-        <div class="pattern">
-          <h2>Pattern 2</h2>
-          <button class="start-btn">Start</button>
-          <button class="stop-btn">Stop</button>
-        </div>
-        <!-- Add more patterns as needed -->
-      </main>
-      <footer>
-        <nav class="bottom-navigation">
-          <button id="page-one-btn">Page One</button>
-          <button id="page-two-btn">Page Two</button>
-        </nav>
-      </footer>
+    <nav class="top-nav">
+      <h1>FootBall Eye Q</h1>
+    </nav>
+    <div id="settings-page">
+      <h1>Settings Page</h1>
     </div>
+    <div id="patterns-page">
+      <div id="table-container"></div>
+    </div>
+    <nav class="bottom-nav">
+      <button id="patterns-btn" class="nav-button">Patterns</button>
+      <button id="settings-btn" class="nav-button">Settings</button>
+    </nav>
     <script src="/logic/actions.js"></script>
   </body>
 </html>
