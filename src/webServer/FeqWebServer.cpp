@@ -4,7 +4,7 @@
 #include <ESPAsyncWebServer.h>
 #include <AsyncTCP.h>
 #include "SPIFFS.h"
-
+#include "ArduinoJson.h"
 
 IPAddress localIPServer(192, 168, 4, 1);
 
@@ -36,6 +36,38 @@ void FeqWebServer::init(CredentialsType* cred){
 
     serverFeq.on("/", HTTP_GET, [](AsyncWebServerRequest *request){
         request->send(SPIFFS, "/index.html", "text/html");
+    });
+
+    serverFeq.on(
+        "/patterns",
+        HTTP_POST,
+        [](AsyncWebServerRequest * request){
+        },
+            NULL,
+        [](AsyncWebServerRequest * request, uint8_t *data, size_t len, size_t index, size_t total) {
+            char jsonBuffer[1024];
+            size_t jsonLen = 0;
+            if (jsonLen + len < sizeof(jsonBuffer) - 1) {
+                memcpy(jsonBuffer + jsonLen, data, len);
+                jsonLen += len;
+            } else {
+                Serial.println("JSON request larger than expected.");
+                request->send(500);
+                return;
+            }
+            if (index + len == total) {
+                jsonBuffer[jsonLen] = '\0';
+                DynamicJsonDocument jsonDocument(1024); 
+                DeserializationError error = deserializeJson(jsonDocument, jsonBuffer);
+                if (error) {
+                    Serial.println("Failed to parse JSON");
+                    request->send(400); 
+                } else {
+                    JsonObject jsonData = jsonDocument.as<JsonObject>();
+                    Serial.println("Got pattern request !");
+                    request->send(200);
+                }
+            }
     });
 
     serverFeq.serveStatic("/", SPIFFS, "/");

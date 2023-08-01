@@ -54,7 +54,7 @@ void WiFiManager::init(void){
                 return;
             }
             if (index + len == total) {
-                 jsonBuffer[jsonLen] = '\0';
+                jsonBuffer[jsonLen] = '\0';
                 DynamicJsonDocument jsonDocument(1024); 
                 DeserializationError error = deserializeJson(jsonDocument, jsonBuffer);
                 if (error) {
