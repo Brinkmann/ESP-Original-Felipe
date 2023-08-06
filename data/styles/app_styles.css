@@ -14,7 +14,7 @@ html {
   display: flex; /* Add flex container */
   align-items: center; /* Center items vertically */
   justify-content: center; /* Center items horizontally (optional, if needed) */
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .bottom-nav {
@@ -80,9 +80,18 @@ table {
 }
 
 td {
-  border: 2px solid #ebdcdc;
+  border: 2px solid #f8f8f8;
   padding: 10px;
   font-size: 30px;
+  color: whitesmoke;
+}
+
+tr:nth-child(even) {
+  background-color: #242731;
+}
+
+tr:hover {
+  background-color: #1a1a2c;
 }
 
 @media (min-width: 768px) {
@@ -143,4 +152,136 @@ td {
   color: #050202;
   font-size: 14px;
   font-weight: bold;
+}
+
+.battery-icon {
+  position: absolute;
+  top: 22px;
+  right: 10px;
+  width: 50px;
+  height: 25px;
+  background-color: #ddd;
+  border: 1px solid #999;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 2px solid #0c0b0b;
+}
+
+.battery-fill {
+  width: 60%;
+  height: 100%;
+  background-color: #4caf50;
+}
+
+.connected-nodes {
+  position: absolute;
+  top: 25px;
+  left: 10px;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+#settings-page {
+  text-align: center;
+}
+
+.menu-settings-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 600px; /* Set the desired fixed width */
+  height: 400px; /* Set the desired fixed height */
+  background-color: #333;
+  border: 1px solid #ffffff;
+  /* Center the container both vertically and horizontally */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.tab-menu {
+  display: flex;
+  justify-content: space-between;
+  background-color: #333;
+  border: 1px solid #ffffff;
+  width: 100%;
+  padding: 10px 0;
+  font-size: 20px;
+}
+
+.tab {
+  color: white;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  font-size: 20px;
+  width: 33.3%;
+}
+
+.tab:hover {
+  background-color: #555;
+}
+
+.content {
+  height: 300px;
+  width: 500px;
+  padding: 20px;
+  background-color: #373d4f;
+  border: 1px solid #ffffff;
+}
+
+.tab-content {
+  display: none;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+li {
+  margin: 10px 0;
+}
+
+#device-content {
+  font-size: 26px;
+  color: white;
+  padding-top: 20px;
+}
+
+#patterns-content {
+  font-size: 26px;
+  color: white;
+  padding-top: 20px;
+}
+
+#provisioning-content {
+  font-size: 26px;
+  color: white;
+  padding-top: 20px;
+}
+
+#device-content ul li {
+  margin-bottom: 20px;
+}
+
+#reprovision-button {
+  padding: 8px 16px;
+  background-color: #dc2d5d;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  width: 240px;
+  height: 60px;
+}
+
+#reprovision-button:hover {
+  background-color: #0056b3;
 }

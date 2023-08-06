@@ -1,5 +1,6 @@
 const settingsPage = document.getElementById("settings-page");
 const patternsPage = document.getElementById("patterns-page");
+const nodeCountSpan = document.getElementById("node-count");
 
 settingsPage.style.display = "none";
 const tableContainer = document.getElementById("table-container");
@@ -12,6 +13,38 @@ document
 document
   .getElementById("settings-btn")
   .addEventListener("click", onSettingsPressed);
+
+document.addEventListener("DOMContentLoaded", function () {
+  const tabs = document.querySelectorAll(".tab");
+  const tabContents = document.querySelectorAll(".tab-content");
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", function () {
+      tabs.forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+
+      tabContents.forEach((content) => (content.style.display = "none"));
+      const targetContentId = tab
+        .getAttribute("id")
+        .replace("-tab", "-content");
+      const targetContent = document.getElementById(targetContentId);
+      targetContent.style.display = "block";
+    });
+  });
+});
+
+document
+  .getElementById("reprovision-button")
+  .addEventListener("click", function () {
+    var confirmation = confirm(
+      "Are you sure you want to reprovision your device ?"
+    );
+    if (confirmation) {
+      alert("Reprovisioning is currently underway.");
+    } else {
+      alert("Reprovisioning your device has been cancelled.");
+    }
+  });
 
 function createCell(text) {
   const cell = document.createElement("td");
@@ -57,8 +90,7 @@ function createSliderToggleSwitch(rowNumber) {
   const slider = document.createElement("input");
   slider.type = "checkbox";
   slider.className = "slider-toggle";
-  slider.id = `pattern${rowNumber}`; // Set a unique ID for each slider
-  // Attach the click event listener to handle the pattern change
+  slider.id = `pattern${rowNumber}`;
   slider.addEventListener("click", () =>
     handleSliderToggleChange(slider, rowNumber)
   );
@@ -107,3 +139,20 @@ function onSettingsPressed() {
 }
 
 initIndexPage();
+
+function updateNodeCount(count) {
+  nodeCountSpan.textContent = count;
+}
+
+let connectedSimulated = 18;
+
+function simulateRandomNodeChanges() {
+  const randomNodeCount = connectedSimulated;
+  updateNodeCount(randomNodeCount);
+  connectedSimulated--;
+  if (connectedSimulated < 0) {
+    connectedSimulated = 18;
+  }
+}
+
+setInterval(simulateRandomNodeChanges, 1000);
