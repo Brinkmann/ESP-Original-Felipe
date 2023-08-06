@@ -4,6 +4,13 @@
 #include <FastLED.h>
 #include "../SystemSettings.h"
 
+typedef struct LedPatternAattributes{
+
+    int patternActive;
+    bool state;
+
+} LedPatternAttributes;
+
 class LedStrip{
 
     public:

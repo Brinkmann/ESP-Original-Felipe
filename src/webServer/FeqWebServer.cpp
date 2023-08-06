@@ -5,12 +5,15 @@
 #include <AsyncTCP.h>
 #include "SPIFFS.h"
 #include "ArduinoJson.h"
+#include "../LedStrip/LedStrip.h"
 
 IPAddress localIPServer(192, 168, 4, 1);
 
 AsyncWebServer serverFeq(80);
 
 FeqWebServer::FeqWebServer(){}
+
+extern volatile LedPatternAttributes ledPatternStrip;
 
 static uint8_t stationsConnected = 0;
 
@@ -46,6 +49,10 @@ void FeqWebServer::init(CredentialsType* cred){
             NULL,
         [](AsyncWebServerRequest * request, uint8_t *data, size_t len, size_t index, size_t total) {
             char jsonBuffer[1024];
+            for(uint8_t k = 0; k < len; k++){
+                Serial.write(data[k]);
+            }
+            Serial.println();
             size_t jsonLen = 0;
             if (jsonLen + len < sizeof(jsonBuffer) - 1) {
                 memcpy(jsonBuffer + jsonLen, data, len);
@@ -64,8 +71,16 @@ void FeqWebServer::init(CredentialsType* cred){
                     request->send(400); 
                 } else {
                     JsonObject jsonData = jsonDocument.as<JsonObject>();
-                    Serial.println("Got pattern request !");
-                    request->send(200);
+                    request->send(200, "text/plain", "Here your response to patterns .");
+                    const int pattern = jsonData["pattern"];
+                    const bool state  = jsonData["state"];
+                    Serial.println("Pattern request for:");
+                    Serial.print("Pattern: ");
+                    Serial.println(pattern);
+                    Serial.print("State: ");
+                    Serial.println(state);
+                    ledPatternStrip.patternActive = pattern;
+                    ledPatternStrip.state = state;
                 }
             }
     });
