@@ -5,6 +5,9 @@
 #include "src/wifiManager/WifiManager.h"
 #include "src/webServer/FeqWebServer.h"
 #include "src/LedStrip/LedStrip.h"
+#include "soc/soc.h"
+#include "soc/rtc_cntl_reg.h"
+
 
 FeqWebServer webServer;
 FileStorage fileStorage;
@@ -30,6 +33,7 @@ static void setDeviceMcuSpeed(void){
 
 void setup(void){
 
+  WRITE_PERI_REG(RTC_CNTL_BROWN_OUT_REG, 0);
   Serial.begin(USB_SERIAL_PORT_BAUD_RATE);
   fileStorage.init();
   ledStrip.init();
@@ -49,4 +53,6 @@ void setup(void){
   
 }
 
-void loop(void){}
+void loop(void){
+  vTaskDelay(pdMS_TO_TICKS(500));
+}
