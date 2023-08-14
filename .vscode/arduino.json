@@ -1,7 +1,8 @@
 {
-    "configuration": "JTAGAdapter=default,PSRAM=disabled,FlashMode=qio,FlashSize=4M,LoopCore=1,EventsCore=1,USBMode=hwcdc,CDCOnBoot=default,MSCOnBoot=default,DFUOnBoot=default,UploadMode=default,PartitionScheme=default,CPUFreq=240,UploadSpeed=921600,DebugLevel=none,EraseFlash=none",
+    "configuration": "JTAGAdapter=default,PSRAM=disabled,FlashMode=qio,FlashSize=16M,LoopCore=1,EventsCore=1,USBMode=hwcdc,CDCOnBoot=default,MSCOnBoot=default,DFUOnBoot=default,UploadMode=default,PartitionScheme=default,CPUFreq=80,UploadSpeed=921600,DebugLevel=verbose,EraseFlash=none",
     "board": "esp32:esp32:esp32s3",
     "programmer": "esptool",
-    "port": "COM9",
-    "sketch": "football-eye-q.ino"
+    "port": "COM5",
+    "sketch": "football-eye-q.ino",
+    "output": "./build"
 }
