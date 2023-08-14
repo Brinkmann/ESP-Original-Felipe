@@ -1,5 +1,7 @@
 #ifndef SYSTEM_TYPES_H
 #define SYSTEM_TYPES_H
+#include "esp32-hal-log.h"
+
 /**
  * @note Credentials constant settings.
  * 

@@ -11,7 +11,7 @@ extern FeqDeviceModelType* device;
 WiFiManager::WiFiManager(void){}
 
 void stationConnectedCallback(WiFiEvent_t event, WiFiEventInfo_t inf){
-    Serial.println("Wi-Fi Station connected !");
+    log_i("Wi-Fi Station connected !");
 }
 
 bool saveCredentials(CredentialsType* cred){
@@ -25,13 +25,11 @@ void WiFiManager::init(void){
     WiFi.softAPConfig(localIP, IPAddress(192, 168, 1, 1), IPAddress(255, 255, 255, 0));
 
     if(!WiFi.softAP(DEVICE_WIFI_MANAGER_SSID, DEVICE_WIFI_MANAGER_PWRD)){
-        Serial.println("WiFi Manager was unable to start !");
+        log_e("WiFi Manager was unable to start !");
         return;
     }
     
     WiFi.onEvent(stationConnectedCallback,ARDUINO_EVENT_WIFI_AP_STACONNECTED);
-    Serial.print("WiFi manager at : ");
-    Serial.println(WiFi.softAPIP());
     
     server.on("/", HTTP_GET, [](AsyncWebServerRequest *request){
         request->send(SPIFFS, "/wifi_manager.html", "text/html");
@@ -50,7 +48,7 @@ void WiFiManager::init(void){
                 memcpy(jsonBuffer + jsonLen, data, len);
                 jsonLen += len;
             } else {
-                Serial.println("JSON request larger than expected.");
+                log_e("JSON request larger than expected.");
                 request->send(500);
                 return;
             }
@@ -59,16 +57,14 @@ void WiFiManager::init(void){
                 DynamicJsonDocument jsonDocument(1024); 
                 DeserializationError error = deserializeJson(jsonDocument, jsonBuffer);
                 if (error) {
-                    Serial.println("Failed to parse JSON");
+                    log_e("Failed to parse JSON");
                     request->send(400); 
                 } else {
                     JsonObject jsonData = jsonDocument.as<JsonObject>();
                     const char* ssidFromJson = jsonData["ssid"];
                     const char* passwordFromJson = jsonData["password"];
-                    Serial.println("SSID from JSON request: ");
-                    Serial.println(ssidFromJson);
-                    Serial.println("Password from JSON request: ");
-                    Serial.println(passwordFromJson);
+                    log_i("SSID from JSON request: %s",ssidFromJson);
+                    log_i("Password from JSON request: %s",passwordFromJson);
                     CredentialsType cred;
                     uint8_t ssidLength     = measureJson(jsonData["ssid"]);
                     uint8_t passwordLength = measureJson(jsonData["password"]);
@@ -84,10 +80,10 @@ void WiFiManager::init(void){
                         request->send(200, "text/plain", "FEQ WiFi Credentials saved correctly.");
                     }
                     else{
-                        Serial.println("Failed to save credentials");
+                        log_e("Failed to save credentials");
                         request->send(400); 
                     }
-                    Serial.println("Device Credentials saved succesfully !");
+                    log_i("Device Credentials saved succesfully !");
                     delay(3000);
                     ESP.restart();
                 }

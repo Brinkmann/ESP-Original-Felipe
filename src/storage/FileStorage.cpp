@@ -13,18 +13,18 @@ void FileStorage::init(void){
     if (!SPIFFS.begin(true)){
         while(true){
             delay(2000);
-            Serial.println("Error mounting SPIFFS.");
+            log_e("Error mounting SPIFFS.");
         }
     }
-    Serial.println("SPI Flash File Storage initialized successfully !");
+    log_i("SPI Flash File Storage initialized successfully !");
     readFileCredentials();
 }
 
 String FileStorage::readFileTxt(fs::FS &fs, const char * path){
-  Serial.printf("Reading file: %s\r\n", path);
+  log_d("Reading file: %s\r\n", path);
   File file = fs.open(path);
   if(!file || file.isDirectory()){
-    Serial.println("- failed to open file for reading");
+    log_e("- failed to open file for reading");
     return String();
   }
   String fileContent;
@@ -38,18 +38,18 @@ String FileStorage::readFileTxt(fs::FS &fs, const char * path){
 void FileStorage::readFileCredentials(void){
 
     if(!SPIFFS.exists(FILE_STORAGE_CREDENTIALS_PATH)){
-        Serial.println("Credentials file does not exist.");
+        log_e("Credentials file do not exist.");
         return;
     }
     File file = SPIFFS.open("/credentials/creds.json", "r");
     if (!file) {
-        Serial.println("Failed to open credentials file");
+        log_e("Failed to open credentials file");
         return;
     }
     StaticJsonDocument<200> jsonDoc;
     DeserializationError error = deserializeJson(jsonDoc, file);
     if (error) {
-        Serial.println("Failed to read JSON file");
+        log_e("Failed to read JSON file");
         file.close();
         return;
     }
@@ -74,19 +74,13 @@ bool FileStorage::writeCredentials(fs::FS &fs, CredentialsType* cred){
 
         File file = fs.open(FILE_STORAGE_CREDENTIALS_PATH, FILE_WRITE);
         if(!file){
-            Serial.println("Failed to open file for writing");
+            log_e("Failed to open file for writing");
             return false;
         }
 
-        Serial.println("Proceeding to save the following credentials ");
-        Serial.print("SSID: ");
-        Serial.print(cred->ssid);
-        Serial.print(",Length=");
-        Serial.println(cred->ssidLength);
-        Serial.print("PWD: ");
-        Serial.print(cred->pwrd);
-        Serial.print(",Length=");
-        Serial.println(cred->pwrdLength);
+        log_w("Proceeding to save the following credentials ");
+        log_w("SSID:  %s , length = %d",cred->ssid,cred->ssidLength);
+        log_w("Password: %s , length = %d",cred->pwrd,cred->pwrdLength);
         DynamicJsonDocument jsonDocument(1024);
         jsonDocument["SSID"] = cred->ssid;
         jsonDocument["Password"] = cred->pwrd;
@@ -95,7 +89,7 @@ bool FileStorage::writeCredentials(fs::FS &fs, CredentialsType* cred){
         return true;
     }
     else{
-        Serial.println("Credentials do not exist, Failed updating SPIFFS !");
+        log_e("Credentials do not exist, Failed updating SPIFFS !");
         return false;
     }
 

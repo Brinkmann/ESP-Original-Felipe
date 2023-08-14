@@ -2,14 +2,13 @@
 #include <esp_cpu.h>
 #include "soc/soc.h"
 #include "soc/rtc_cntl_reg.h"
-#include "esp_log.h"
 #include "esp32-hal-log.h"
 #include "src/SystemTypes.h"
 #include "src/SystemSettings.h"
 #include "src/DeviceModel.h"
 
 /**
- * @note Libraries used nad versions.
+ * @note Libraries used and versions.
  * 
  * Used library        Version Path                                                                                         
  * SPIFFS              2.0.0   C:\Users\Felipe\AppData\Local\Arduino15\packages\esp32\hardware\esp32\2.0.11\libraries\SPIFFS
