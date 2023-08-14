@@ -1,11 +1,12 @@
 #include "WifiManager.h"
 #include "SPIFFS.h"
 #include "ArduinoJson.h"
+#include "../DeviceModel.h"
 
 IPAddress localIP(192, 168, 1, 1);
 AsyncWebServer server(80);
 
-extern FileStorage fileStorage;
+extern FeqDeviceModelType* device;
 
 WiFiManager::WiFiManager(void){}
 
@@ -15,7 +16,7 @@ void stationConnectedCallback(WiFiEvent_t event, WiFiEventInfo_t inf){
 
 bool saveCredentials(CredentialsType* cred){
 
-    return fileStorage.writeCredentials(SPIFFS,cred);
+    return device->fileStorage->writeCredentials(SPIFFS,cred);
 
 }
 

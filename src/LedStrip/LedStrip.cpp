@@ -36,8 +36,7 @@ void ledStripTask(void *pvParameters) {
               leds[k] = (toggle) ? 
               colorsAvailable[ledPatternStrip.patternActive-1]:CRGB::Black;
             }
-            toggle = true;
-            //toggle = !toggle;
+            toggle = !toggle;
         }
         else{
           for(uint8_t k = 0; k < RGB_LED_STRIP_NUMBER_OF_LEDS; k ++){
@@ -45,8 +44,6 @@ void ledStripTask(void *pvParameters) {
           }
         }
         FastLED.show();
-        //FastLED.setBrightness(brightness);
-        //brightness += 25;
     }
     vTaskDelay(pdMS_TO_TICKS(100));
   }

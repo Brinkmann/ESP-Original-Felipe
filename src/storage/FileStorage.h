@@ -1,6 +1,5 @@
 #ifndef FILE_STORAGE_H
 #define FILE_STORAGE_H
-#include "Arduino.h"
 #include "SPIFFS.h"
 #include "ArduinoJson.h"
 #include "../SystemTypes.h"
