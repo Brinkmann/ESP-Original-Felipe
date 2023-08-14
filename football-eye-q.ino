@@ -1,58 +1,130 @@
 #include <Arduino.h>
 #include <esp_cpu.h>
-#include "src/SystemSettings.h"
-#include "src/storage/FileStorage.h"
-#include "src/wifiManager/WifiManager.h"
-#include "src/webServer/FeqWebServer.h"
-#include "src/LedStrip/LedStrip.h"
 #include "soc/soc.h"
 #include "soc/rtc_cntl_reg.h"
+#include "esp_log.h"
+#include "esp32-hal-log.h"
+#include "src/SystemTypes.h"
+#include "src/SystemSettings.h"
+#include "src/DeviceModel.h"
 
+/**
+ * @note Libraries used nad versions.
+ * 
+ * Used library        Version Path                                                                                         
+ * SPIFFS              2.0.0   C:\Users\Felipe\AppData\Local\Arduino15\packages\esp32\hardware\esp32\2.0.11\libraries\SPIFFS
+ * FS                  2.0.0   C:\Users\Felipe\AppData\Local\Arduino15\packages\esp32\hardware\esp32\2.0.11\libraries\FS    
+ * ArduinoJson         6.21.3  C:\Users\Felipe\Documents\Arduino\libraries\ArduinoJson                                      
+ * WiFi                2.0.0   C:\Users\Felipe\AppData\Local\Arduino15\packages\esp32\hardware\esp32\2.0.11\libraries\WiFi  
+ * ESP Async WebServer 1.2.3   C:\Users\Felipe\Documents\Arduino\libraries\ESPAsyncWebServer                                
+ * AsyncTCP            1.1.4   C:\Users\Felipe\Documents\Arduino\libraries\AsyncTCP                                         
+ * FastLED             3.6.0   C:\Users\Felipe\Documents\Arduino\libraries\FastLED 
+ * 
+ */
 
-FeqWebServer webServer;
-FileStorage fileStorage;
-LedStrip ledStrip;
-
+FeqDeviceModelType* device = nullptr;
 
 static bool isDeviceProvisioned(CredentialsType* cred){
-
   return ( cred == nullptr || 
           strcmp(cred->ssid,SSID_PLACE_HOLDER_STR) || 
           strcmp(cred->pwrd,PWRD_PLACE_HOLDER_STR));
-
 }
 
 static void setDeviceMcuSpeed(void){
 
   setCpuFrequencyMhz(ESP32_CLOCK_SPEED_WIFI_BLE);
-  Serial.print("Current CPU Frequency: ");
-  Serial.print(getCpuFrequencyMhz());
-  Serial.println(" MHz");
+  log_i("System clock frequency %d MHz",getCpuFrequencyMhz());
+
+}
+
+static void disableBrownOutReset(void){
+
+  WRITE_PERI_REG(RTC_CNTL_BROWN_OUT_REG, 0);
+
+}
+
+static void initDeviceModel(void){
+
+  static FeqDeviceModelType deviceModel;
+  device = &deviceModel;
+
+}
+
+static void initDeviceHardware(void){
+
+  disableBrownOutReset();
+  setDeviceMcuSpeed();
+
+}
+
+static void initFileStorage(void){
+
+  static FileStorage fileStorage;
+  device->fileStorage = &fileStorage;
+  device->fileStorage->init();
+
+}
+
+static void initLedStrip(void){
+
+  static LedStrip ledStrip;
+  device->ledStrip = &ledStrip;
+  device->ledStrip->init();
+
+}
+
+static void initWebServer(CredentialsType* cred){
+
+  static FeqWebServer feqWebServer;
+  device->webServer = &feqWebServer;
+  device->webServer->init(cred);
+  device->wifiManager = nullptr;
+
+}
+
+static void initWiFiManager(void){
+
+  WiFiManager wifiManager;
+  device->wifiManager = &wifiManager;
+  device->wifiManager->init();
+  device->webServer = nullptr;
+
+}
+
+static void setDeviceOperationMode(void){
+
+  CredentialsType* cred = device->fileStorage->getCredentials();
+
+  if(isDeviceProvisioned(cred)){
+
+    log_i("FEQ Access point provisioned with: ");
+    log_i("SSID:  %s , length = %d",cred->ssid,cred->ssidLength);
+    log_i("Password: %s , length = %d",cred->pwrd,cred->pwrdLength);
+    initWebServer(cred);
+
+  }
+  else{
+
+    log_i("Device starting as a WiFi Manager for provisioning.");
+    log_i("Default -> AP-SSID = %s , AP-PWRD = %s",
+          DEVICE_WIFI_MANAGER_SSID,
+          DEVICE_WIFI_MANAGER_PWRD);
+    initWiFiManager();
+    
+  }
 
 }
 
 void setup(void){
 
-  WRITE_PERI_REG(RTC_CNTL_BROWN_OUT_REG, 0);
-  Serial.begin(USB_SERIAL_PORT_BAUD_RATE);
-  fileStorage.init();
-  ledStrip.init();
-  CredentialsType* cred = fileStorage.getCredentials();
-  if(isDeviceProvisioned(cred)){
-      Serial.println("Device has been provisioned with: ");
-      Serial.print("PWRD: ");
-      Serial.println(cred->pwrd);
-      Serial.print("SSID: ");
-      Serial.println(cred->ssid);
-      webServer.init(cred);
-  }
-  else{
-      WiFiManager wifiManager;
-      wifiManager.init();
-  }
-  
+  initDeviceHardware();
+  initDeviceModel();
+  initFileStorage();
+  initLedStrip();
+  setDeviceOperationMode();
+
 }
 
 void loop(void){
-  vTaskDelay(pdMS_TO_TICKS(500));
+  vTaskDelay(pdMS_TO_TICKS(1000));
 }
