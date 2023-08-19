@@ -7,6 +7,7 @@
 #include "src/SystemSettings.h"
 #include "src/DeviceModel.h"
 
+
 /**
  * @note Libraries used and versions.
  * 
@@ -21,6 +22,13 @@
  * 
  */
 
+
+/**
+ * @brief To erase all flash i.e 
+ * 
+ *   esptool --port COM5 --chip esp32s3 erase_flash
+ * 
+ */
 FeqDeviceModelType* device = nullptr;
 
 static bool isDeviceProvisioned(CredentialsType* cred){
@@ -114,16 +122,27 @@ static void setDeviceOperationMode(void){
 
 }
 
+static void meshNetworkInit(void){
+
+  static MeshNetwork network;
+  device->network = &network;
+  device->network->init();
+  
+}
+
 void setup(void){
 
   initDeviceHardware();
   initDeviceModel();
+#if DEVICE_MODE_OPERATION == DEVICE_MODE_CONTROLLER
   initFileStorage();
-  initLedStrip();
   setDeviceOperationMode();
+#endif
+  initLedStrip();
+  meshNetworkInit();
 
 }
 
 void loop(void){
-  vTaskDelay(pdMS_TO_TICKS(1000));
+  vTaskDelay(pdMS_TO_TICKS(2000));
 }

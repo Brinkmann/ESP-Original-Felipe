@@ -57,6 +57,6 @@ void LedStrip::init(void){
                     RGB_LED_STRIP_DATA_PIN_PRIMARY, 
                     GRB>(leds, RGB_LED_STRIP_NUMBER_OF_LEDS);
     FastLED.setBrightness(255);
-    xTaskCreate(ledStripTask, "ledTask",10000, NULL, 1, NULL);
+    xTaskCreate(ledStripTask, "ledStripTask",10000, NULL, 1, NULL);
 
 }
