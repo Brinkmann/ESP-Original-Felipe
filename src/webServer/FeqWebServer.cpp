@@ -5,7 +5,7 @@
 #include <AsyncTCP.h>
 #include "SPIFFS.h"
 #include "ArduinoJson.h"
-#include "../LedStrip/LedStrip.h"
+#include "../ledStrip/LedStrip.h"
 
 IPAddress localIPServer(192, 168, 4, 1);
 
@@ -29,7 +29,11 @@ void FeqWebServer::init(CredentialsType* cred){
     }
     WiFi.softAPConfig(localIPServer, IPAddress(192, 168, 4, 1), IPAddress(255, 255, 255, 0));
 
-    if(!WiFi.softAP((const char*)cred->ssid,(const char*)cred->pwrd)){
+    if(!WiFi.softAP((const char*)cred->ssid,
+                    (const char*)cred->pwrd,
+                    FEQ_SERVER_WIFI_COMMUNICATION_CHANNEL,
+                    FEQ_SERVER_BROADCAST_SSID,
+                    FEQ_SERVER_AP_MAX_CONNECTIONS)){
         log_e("Failed setting Web server access point.");
         return;
     }
