@@ -4,6 +4,7 @@
 #include "../DeviceModel.h"
 #include <esp_now.h>
 #include <esp_wifi.h>
+#include "../ledStrip/LedStrip.h"
 
 
 #ifndef MESH_NETWORK_SIZE_DEVICES_N
@@ -25,6 +26,8 @@ static const uint8_t devicesMacAddress[MESH_NETWORK_SIZE_DEVICES_N][FEQ_DEVICE_M
     {0x34, 0x85, 0x18, 0x97, 0x57, 0x9c}, 
     
 };
+
+extern LedPatternAttributes ledPatternStrip;
 
 MeshNetwork::MeshNetwork(void){
 
@@ -53,16 +56,18 @@ static void meshNetworkTask(void *pvParameters) {
         else {
             log_e("Sending error %d",result);
         }
+        ledPatternStrip.state = true;
+        ledPatternStrip.patternActive = 1;    
 #else 
-        esp_err_t result = esp_now_send(devicesMacAddress[0], 
-                                        (uint8_t *) &TEST_MSG_FROM_A_NODE, 
-                                        sizeof(TEST_MSG_FROM_A_NODE));
-        if (result == ESP_OK) {
-            log_i("Sending confirmed");
-        }
-        else {
-            log_e("Sending error %d",result);
-        }
+        // esp_err_t result = esp_now_send(devicesMacAddress[0], 
+        //                                 (uint8_t *) &TEST_MSG_FROM_A_NODE, 
+        //                                 sizeof(TEST_MSG_FROM_A_NODE));
+        // if (result == ESP_OK) {
+        //     log_i("Sending confirmed");
+        // }
+        // else {
+        //     log_e("Sending error %d",result);
+        // }
 #endif
     }
 }
@@ -71,7 +76,8 @@ static void receiveCallback(const uint8_t *macAddr, const uint8_t *data, int dat
    
     log_w("Data received , Length: %d",dataLen);
     log_buf_w(data,dataLen);
-    
+    ledPatternStrip.state = true;
+    ledPatternStrip.patternActive = 2;    
 
 }
 
@@ -142,6 +148,11 @@ void MeshNetwork::initEspNow(void){
        esp_wifi_set_promiscuous(true);
        esp_wifi_set_channel(ESP_NOW_CHANNEL_TO_USE, WIFI_SECOND_CHAN_NONE);
        esp_wifi_set_promiscuous(false);
+       esp_err_t errCode = ESP_FAIL;
+       errCode = esp_wifi_set_protocol(WIFI_IF_STA,WIFI_PROTOCOL_LR);
+       if(errCode){
+        log_e("Failed setting Wi-FI long range ");
+      }
 #endif
 
     if(ESP_OK == esp_now_init()){
@@ -153,6 +164,7 @@ void MeshNetwork::initEspNow(void){
         log_e("ESP-NOW Failed initialization.");
         return;
     }
+    WiFi.setTxPower(WIFI_POWER_19_5dBm);
     addPeersToList();
 }
 

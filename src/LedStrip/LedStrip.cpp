@@ -31,12 +31,13 @@ void ledStripTask(void *pvParameters) {
     if(ledPatternStrip.patternActive > 0 && 
        ledPatternStrip.patternActive <= colorsCount){
         if(ledPatternStrip.state){
-            static bool toggle  = false;
+            static bool toggle  = true;
             for(uint8_t k = 0; k < RGB_LED_STRIP_NUMBER_OF_LEDS; k ++){
               leds[k] = (toggle) ? 
               colorsAvailable[ledPatternStrip.patternActive-1]:CRGB::Black;
             }
-            toggle = !toggle;
+            //toggle = !toggle;
+            ledPatternStrip.state = false;
         }
         else{
           for(uint8_t k = 0; k < RGB_LED_STRIP_NUMBER_OF_LEDS; k ++){
