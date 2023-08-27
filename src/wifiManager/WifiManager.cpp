@@ -22,7 +22,11 @@ void WiFiManager::init(void){
     
     WiFi.softAPConfig(localIP, IPAddress(192, 168, 1, 1), IPAddress(255, 255, 255, 0));
 
-    if(!WiFi.softAP(DEVICE_WIFI_MANAGER_SSID, DEVICE_WIFI_MANAGER_PWRD)){
+    if(!WiFi.softAP(DEVICE_WIFI_MANAGER_SSID, 
+                    DEVICE_WIFI_MANAGER_PWRD,
+                    WIFI_MGR_COMMUNICATION_CHANNEL,
+                    WIFI_MGR_BROADCAST_SSID,
+                    WIFI_MGR_AP_MAX_CONNECTIONS)){
         log_e("WiFi Manager was unable to start !");
         return;
     }

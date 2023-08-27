@@ -7,6 +7,20 @@
 #include "../SystemSettings.h"
 #include "../storage/FileStorage.h"
 
+
+#ifndef WIFI_MGR_COMMUNICATION_CHANNEL
+#define WIFI_MGR_COMMUNICATION_CHANNEL 6
+#endif
+
+#ifndef WIFI_MGR_AP_MAX_CONNECTIONS
+#define WIFI_MGR_AP_MAX_CONNECTIONS 1
+#endif
+
+#ifndef WIFI_MGR_BROADCAST_SSID
+#define WIFI_MGR_BROADCAST_SSID 0
+#endif
+
+
 class WiFiManager{
 
     public: 
