@@ -13,6 +13,12 @@ class FileStorage{
         bool writeCredentials(fs::FS &fs,CredentialsType* cred);
     private:
         void readFileCredentials(void);
+        void readFilesPatterns(void);
+        void extractPatternsData(File&);
+        void populateSystemPatterns(uint8_t,File&);
+        CRGB mapColourNameToColour(const char*);
+        uint8_t validatePatternFile(const char*);
+        bool isPatternFileNameValid(const char*);
         String readFileTxt(fs::FS &fs, const char * path);
         CredentialsType credentials;
 

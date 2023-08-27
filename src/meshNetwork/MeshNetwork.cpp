@@ -56,18 +56,17 @@ static void meshNetworkTask(void *pvParameters) {
         else {
             log_e("Sending error %d",result);
         }
-        ledPatternStrip.state = true;
-        ledPatternStrip.patternActive = 1;    
+
 #else 
-        // esp_err_t result = esp_now_send(devicesMacAddress[0], 
-        //                                 (uint8_t *) &TEST_MSG_FROM_A_NODE, 
-        //                                 sizeof(TEST_MSG_FROM_A_NODE));
-        // if (result == ESP_OK) {
-        //     log_i("Sending confirmed");
-        // }
-        // else {
-        //     log_e("Sending error %d",result);
-        // }
+        esp_err_t result = esp_now_send(devicesMacAddress[0], 
+                                        (uint8_t *) &TEST_MSG_FROM_A_NODE, 
+                                        sizeof(TEST_MSG_FROM_A_NODE));
+        if (result == ESP_OK) {
+            log_i("Sending confirmed");
+        }
+        else {
+            log_e("Sending error %d",result);
+        }
 #endif
     }
 }
@@ -76,8 +75,6 @@ static void receiveCallback(const uint8_t *macAddr, const uint8_t *data, int dat
    
     log_w("Data received , Length: %d",dataLen);
     log_buf_w(data,dataLen);
-    ledPatternStrip.state = true;
-    ledPatternStrip.patternActive = 2;    
 
 }
 
