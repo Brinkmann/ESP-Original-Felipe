@@ -29,12 +29,21 @@
  *   esptool --port COM5 --chip esp32s3 erase_flash
  * 
  */
+
+#ifndef MAIN_LOOP_SLEEP_TIME
+#define MAIN_LOOP_SLEEP_TIME 2000 
+#endif
+
+
 FeqDeviceModelType* device = nullptr;
 
-static bool isDeviceProvisioned(CredentialsType* cred){
-  return ( cred == nullptr || 
-          strcmp(cred->ssid,SSID_PLACE_HOLDER_STR) || 
-          strcmp(cred->pwrd,PWRD_PLACE_HOLDER_STR));
+static bool isDeviceProvisioned(CredentialsType* cred){  
+  if(cred == nullptr) return false;
+  if(!strcmp(cred->ssid,SSID_PLACE_HOLDER_STR) ||  
+     !strcmp(cred->pwrd,PWRD_PLACE_HOLDER_STR)){
+      return false;
+  }
+  return true;
 }
 
 static void setDeviceMcuSpeed(void){
@@ -53,6 +62,7 @@ static void disableBrownOutReset(void){
 static void initDeviceModel(void){
 
   static FeqDeviceModelType deviceModel;
+  memset(&deviceModel,0,sizeof(FeqDeviceModelType));
   device = &deviceModel;
 
 }
@@ -74,9 +84,13 @@ static void initFileStorage(void){
 
 static void initLedStrip(void){
 
-  static LedStrip ledStrip;
-  device->ledStrip = &ledStrip;
-  device->ledStrip->init();
+  if(device->webServer != nullptr){
+
+    static LedStrip ledStrip;
+    device->ledStrip = &ledStrip;
+    device->ledStrip->init();
+
+  }
 
 }
 
@@ -98,7 +112,7 @@ static void initWiFiManager(void){
 
 }
 
-static void setDeviceOperationMode(void){
+static void setDeviceControllerOperationMode(void){
 
   CredentialsType* cred = device->fileStorage->getCredentials();
 
@@ -107,6 +121,7 @@ static void setDeviceOperationMode(void){
     log_i("FEQ Access point provisioned with: ");
     log_i("SSID:  %s , length = %d",cred->ssid,cred->ssidLength);
     log_i("Password: %s , length = %d",cred->pwrd,cred->pwrdLength);
+    device->fileStorage->readFilesPatterns();
     initWebServer(cred);
 
   }
@@ -124,10 +139,12 @@ static void setDeviceOperationMode(void){
 
 static void meshNetworkInit(void){
 
-  static MeshNetwork network;
-  device->network = &network;
-  device->network->init();
-  
+  if(device->webServer != nullptr){
+    static MeshNetwork network;
+    device->network = &network;
+    device->network->init();
+  }
+
 }
 
 void setup(void){
@@ -136,7 +153,7 @@ void setup(void){
   initDeviceModel();
 #if DEVICE_MODE_OPERATION == DEVICE_MODE_CONTROLLER
   initFileStorage();
-  setDeviceOperationMode();
+  setDeviceControllerOperationMode();
 #endif
   initLedStrip();
   meshNetworkInit();
@@ -144,5 +161,5 @@ void setup(void){
 }
 
 void loop(void){
-  vTaskDelay(pdMS_TO_TICKS(2000));
+  vTaskDelay(pdMS_TO_TICKS(MAIN_LOOP_SLEEP_TIME));
 }
