@@ -18,6 +18,13 @@ FeqWebServer::FeqWebServer(){}
 
 extern volatile LedPatternAttributes ledPatternStrip;
 
+#if DEVICE_MODE_OPERATION == DEVICE_MODE_CONTROLLER
+
+extern FeqPatterns feqPatterns;
+
+#endif
+
+
 static uint8_t stationsConnected = 0;
 
 void stationConnectedCallbackFeqServer(WiFiEvent_t event, WiFiEventInfo_t inf){
@@ -48,6 +55,14 @@ void FeqWebServer::init(CredentialsType* cred){
     }
 
     WiFi.onEvent(stationConnectedCallbackFeqServer,ARDUINO_EVENT_WIFI_AP_STACONNECTED);
+
+
+    serverFeq.on("/patterns", HTTP_GET, [](AsyncWebServerRequest *request){
+        log_i("Yayyyy serving number of patterns : %d",feqPatterns.patternsCount);
+        char response[50];
+        sprintf(response,"Found=%d Patterns in system.");
+        request->send(200, "text/plain", response);
+    });
 
     serverFeq.on("/", HTTP_GET, [](AsyncWebServerRequest *request){
         request->send(SPIFFS, "/index.html", "text/html");

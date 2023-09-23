@@ -16,6 +16,36 @@ const settingsBtn = document.getElementById("settings-btn");
 patternsBtn.addEventListener("click", onPatternsPressed);
 settingsBtn.addEventListener("click", onSettingsPressed);
 
+const defaultNumberOfPatternsToDisplay = 8;
+let numberOfPatternsDefault = defaultNumberOfPatternsToDisplay;
+
+performBlockingReuqestForPatterns();
+
+function performBlockingReuqestForPatterns() {
+  var xhr = new XMLHttpRequest();
+  xhr.open("GET", "/patterns", false);
+  try {
+    xhr.send();
+    if (xhr.status === 200) {
+      console.log("Received data:", xhr.responseText);
+      const match = responseText.match(/\b\d{1,2}\b/);
+      const foundNumber = match ? parseInt(match[0], 10) : null;
+      if (foundNumber !== null && foundNumber >= 1 && foundNumber <= 16) {
+        console.log("Extracted number:", foundNumber);
+        numberOfPatternsDefault = foundNumber;
+      } else {
+        console.log(
+          "Number not found in the string or out of range (1 to 16)."
+        );
+      }
+    } else {
+      console.error("Request failed with status:", xhr.status);
+    }
+  } catch (error) {
+    console.error("Request error:", error);
+  }
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   const tabs = document.querySelectorAll(".tab");
   const tabContents = document.querySelectorAll(".tab-content");
