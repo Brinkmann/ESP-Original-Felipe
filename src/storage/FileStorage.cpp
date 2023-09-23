@@ -31,7 +31,6 @@ void FileStorage::init(void){
     }
     log_i("SPI Flash File Storage initialized successfully !");
     readFileCredentials();
-    readFilesPatterns();
 }
 
 String FileStorage::readFileTxt(fs::FS &fs, const char * path){
@@ -164,7 +163,7 @@ void FileStorage::readFilesPatterns(void){
 void FileStorage::readFileCredentials(void){
 
     if(!SPIFFS.exists(FILE_STORAGE_CREDENTIALS_PATH)){
-        log_e("Credentials file do not exist.");
+        log_e("Credentials file does not exist.");
         return;
     }
     File file = SPIFFS.open(FILE_STORAGE_CREDENTIALS_PATH, "r");
@@ -191,6 +190,27 @@ void FileStorage::readFileCredentials(void){
     credentials.ssidLength = ssidLength - 1;
     for(uint8_t k = 0; k < credentials.ssidLength; k++){
         credentials.ssid[k] = SSID[k];
+    }
+    log_i("Cred -> p=%s, s=%s",credentials.pwrd,credentials.ssid);
+}
+
+bool FileStorage::resetCredentials(fs::FS &fs){
+    File file = fs.open(FILE_STORAGE_CREDENTIALS_PATH, FILE_WRITE);
+
+    if(!file){
+
+        log_e("Failed to open file for writing");
+        return false;
+
+    }
+    else{
+        log_w("Proceeding to reset credentials in the device !");
+        DynamicJsonDocument jsonDocument(1024);
+        jsonDocument["SSID"] = "NS";
+        jsonDocument["Password"] ="NP";
+        serializeJson(jsonDocument, file);
+        file.close();
+        return true;
     }
 }
 

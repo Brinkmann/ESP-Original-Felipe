@@ -47,15 +47,15 @@ static void meshNetworkTask(void *pvParameters) {
         vTaskDelay(pdMS_TO_TICKS(1000));
 
 #if DEVICE_MODE_OPERATION == DEVICE_MODE_CONTROLLER
-        esp_err_t result = esp_now_send(devicesMacAddress[2], 
-                                        (uint8_t *) &TEST_MSG_FROM_A_CONTROLLER, 
-                                        sizeof(TEST_MSG_FROM_A_CONTROLLER));
-        if (result == ESP_OK) {
-            log_i("Sending confirmed");
-        }
-        else {
-            log_e("Sending error %d",result);
-        }
+        // esp_err_t result = esp_now_send(devicesMacAddress[2], 
+        //                                 (uint8_t *) &TEST_MSG_FROM_A_CONTROLLER, 
+        //                                 sizeof(TEST_MSG_FROM_A_CONTROLLER));
+        // if (result == ESP_OK) {
+        //     log_i("Sending confirmed");
+        // }
+        // else {
+        //     log_e("Sending error %d",result);
+        // }
 
 #else 
         esp_err_t result = esp_now_send(devicesMacAddress[0], 

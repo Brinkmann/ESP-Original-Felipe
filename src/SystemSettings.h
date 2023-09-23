@@ -16,13 +16,17 @@
 #ifndef DEVICE_WIFI_MANAGER_PWRD 
 #define DEVICE_WIFI_MANAGER_PWRD "6140667814-FEQ"
 #endif
-
+/**
+ * @note GPIO 38 Used in production attached to actual strip.
+ *       GPIO 48 Used for debugging GPIO on board.
+ * 
+ */
 #ifndef RBG_LED_STRIP_DATA_PIN_PRIMARY
-#define RGB_LED_STRIP_DATA_PIN_PRIMARY 38
+#define RGB_LED_STRIP_DATA_PIN_PRIMARY 48
 #endif
 
 #ifndef RGB_LED_STRIP_NUMBER_OF_LEDS 
 #define RGB_LED_STRIP_NUMBER_OF_LEDS 30
 #endif
-
+ 
 #endif

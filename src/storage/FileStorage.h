@@ -11,9 +11,10 @@ class FileStorage{
         void init(void);
         CredentialsType* getCredentials(void);
         bool writeCredentials(fs::FS &fs,CredentialsType* cred);
+        bool resetCredentials(fs::FS &fs);
+        void readFilesPatterns(void);
     private:
         void readFileCredentials(void);
-        void readFilesPatterns(void);
         void extractPatternsData(File&);
         void populateSystemPatterns(uint8_t,File&);
         CRGB mapColourNameToColour(const char*);

@@ -6,6 +6,9 @@
 #include "SPIFFS.h"
 #include "ArduinoJson.h"
 #include "../ledStrip/LedStrip.h"
+#include "../DeviceModel.h"
+#include "../SystemSettings.h"
+#include "../storage/FileStorage.h"
 
 IPAddress localIPServer(192, 168, 4, 1);
 
@@ -19,6 +22,12 @@ static uint8_t stationsConnected = 0;
 
 void stationConnectedCallbackFeqServer(WiFiEvent_t event, WiFiEventInfo_t inf){
     log_i("Wi-Fi Station connected No = %d",++stationsConnected);
+}
+
+bool resetCredentials(void){
+
+    return device->fileStorage->resetCredentials(SPIFFS);
+
 }
 
 void FeqWebServer::init(CredentialsType* cred){
@@ -76,6 +85,53 @@ void FeqWebServer::init(CredentialsType* cred){
                     log_i("Pattern request for: number = %d , state = %d",pattern,state);
                     ledPatternStrip.patternActive = pattern;
                     ledPatternStrip.state = state;
+                }
+            }
+    });
+
+    serverFeq.on(
+        "/reprovision",
+        HTTP_POST,
+        [](AsyncWebServerRequest * request){
+        },
+            NULL,
+        [](AsyncWebServerRequest * request, uint8_t *data, size_t len, size_t index, size_t total) {
+            char jsonBuffer[1024];
+            size_t jsonLen = 0;
+            if (jsonLen + len < sizeof(jsonBuffer) - 1) {
+                memcpy(jsonBuffer + jsonLen, data, len);
+                jsonLen += len;
+            } else {
+                log_e("JSON request larger than expected.");
+                request->send(500);
+                return;
+            }
+            if (index + len == total) {
+                jsonBuffer[jsonLen] = '\0';
+                DynamicJsonDocument jsonDocument(1024); 
+                DeserializationError error = deserializeJson(jsonDocument, jsonBuffer);
+                if (error) {
+                    log_e("Failed to parse JSON");
+                    request->send(400); 
+                } else {
+                    JsonObject jsonData = jsonDocument.as<JsonObject>();
+                    request->send(200, "text/plain", "Here your response to reprovisioning .");
+                    const char* reprovision = jsonData["reprov"];
+                    log_i("Reprovisioning command has been received: %s",reprovision);
+                    if(!strcmp(reprovision,"reprovision")){
+                        log_w("Proceed to execute erasing of credentials as well as reset.");
+                        if(resetCredentials()){
+                            log_i("Credentials reset successfully, device will reset in 5 seconds");
+                        }
+                        else{
+                            log_e("Unable to reset credentials, device resetting !");
+                        }
+                    }
+                    else{
+                        log_e("Invalid reprovision command :/ : %s",reprovision);;
+                    }
+                    delay(3000);
+                    ESP.restart();
                 }
             }
     });
