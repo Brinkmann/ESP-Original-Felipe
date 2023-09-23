@@ -1,18 +1,20 @@
 const settingsPage = document.getElementById("settings-page");
 const patternsPage = document.getElementById("patterns-page");
 const nodeCountSpan = document.getElementById("node-count");
+const reprovBanner = document.getElementById("reprov-banner");
 
 settingsPage.style.display = "none";
+reprovBanner.style.display = "none";
+
 const tableContainer = document.getElementById("table-container");
 const table = document.createElement("table");
 let activePattern = null;
 
-document
-  .getElementById("patterns-btn")
-  .addEventListener("click", onPatternsPressed);
-document
-  .getElementById("settings-btn")
-  .addEventListener("click", onSettingsPressed);
+const patternsBtn = document.getElementById("patterns-btn");
+const settingsBtn = document.getElementById("settings-btn");
+
+patternsBtn.addEventListener("click", onPatternsPressed);
+settingsBtn.addEventListener("click", onSettingsPressed);
 
 document.addEventListener("DOMContentLoaded", function () {
   const tabs = document.querySelectorAll(".tab");
@@ -40,7 +42,33 @@ document
       "Are you sure you want to reprovision your device ?"
     );
     if (confirmation) {
-      alert("Reprovisioning is currently underway.");
+      alert("Your device will be restarted in WiFi Manaager Mode.");
+      console.log(
+        "At this point we should trgger the device to erase credentials as well as deleting them and reseting. "
+      );
+      settingsPage.style.display = "none";
+      patternsPage.style.display = "none";
+      patternsBtn.style.display = "none";
+      settingsBtn.style.display = "none";
+      nodeCountSpan.style.display = "none";
+      reprovBanner.style.display = "block";
+      const data = {
+        reprov: "reprovision",
+      };
+      fetch("/reprovision", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      })
+        .then((response) => response.text())
+        .then((message) => {
+          console.log(message);
+        })
+        .catch((error) => {
+          console.error("Error:", error);
+        });
     } else {
       alert("Reprovisioning your device has been cancelled.");
     }

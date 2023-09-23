@@ -201,6 +201,15 @@ tr:hover {
   transform: translate(-50%, -50%);
 }
 
+#reprov-banner {
+  background-color: #272a33;
+  color: #ffffff;
+  padding: 10px;
+  font-size: larger;
+  width: 100%;
+  text-align: center;
+}
+
 .tab-menu {
   display: flex;
   justify-content: space-between;
