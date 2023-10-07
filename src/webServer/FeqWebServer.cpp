@@ -97,9 +97,10 @@ void FeqWebServer::init(CredentialsType* cred){
                     request->send(200, "text/plain", "Here your response to patterns .");
                     const int pattern = jsonData["pattern"];
                     const bool state  = jsonData["state"];
-                    log_i("Pattern request for: number = %d , state = %d",pattern,state);
-                    ledPatternStrip.patternActive = pattern;
+                    log_d("Pattern request for: number = %d , state = %d",pattern,state);
+                    ledPatternStrip.patternActive = pattern - 1;
                     ledPatternStrip.state = state;
+                    ledPatternStrip.receviedUpdate = true;
                 }
             }
     });

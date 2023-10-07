@@ -8,6 +8,7 @@ typedef struct LedPatternAattributes{
 
     int patternActive;
     bool state;
+    bool receviedUpdate;
 
 } LedPatternAttributes;
 
