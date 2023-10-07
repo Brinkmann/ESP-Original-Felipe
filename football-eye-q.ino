@@ -117,7 +117,7 @@ static void setDeviceControllerOperationMode(void){
   CredentialsType* cred = device->fileStorage->getCredentials();
 
   if(isDeviceProvisioned(cred)){
-
+    log_i("FEQ operating as a controller.");
     log_i("FEQ Access point provisioned with: ");
     log_i("SSID:  %s , length = %d",cred->ssid,cred->ssidLength);
     log_i("Password: %s , length = %d",cred->pwrd,cred->pwrdLength);
