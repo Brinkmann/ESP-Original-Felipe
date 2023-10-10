@@ -53,7 +53,7 @@ List the main features of your project, such as:
 - Unzip the project.
 - Open the .ino file.
 - connect the controller device USB-C port.
-- **IMPORTANT NB:**--->**Before connecting the device to your laptop make sure the device is OFF and connect it to the USB port next to the charging port,never the charging port**
+- **IMPORTANT NB:**--->**Before connecting the device to your laptop make sure the device is OFF and connect it to the USB port next to the charging port, never the charging port**
 - Once connected check device manager on windows to verify that a serial com port device has been added.
 - On arduino with the project open select tools/port/COMx the com port associated with your device.
 - From tools open tools and click on ESP32 Skecth data upload, this will flash the WEB server files on to the file system on the ESP32S3, the blue led on the dev board should be lit blue while flashing.
