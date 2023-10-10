@@ -2,7 +2,7 @@
 
 ## Description
 
-his repository houses the firmware project developed using the Arduino framework. The project focuses on creating a mesh network that is controlled through a web server. Within this network, each node is responsible for driving an RGB LED strip. Notably, the controller device within the network functions as a Wi-Fi access point and hosts a web server. This web server allows users to issue a series of patterns, which are subsequently deployed across the entire network.
+This repository houses the firmware project developed using the Arduino framework. The project focuses on creating a mesh network that is controlled through a web server. Within this network, each node is responsible for driving an RGB LED strip. Notably, the controller device within the network functions as a Wi-Fi access point and hosts a web server. This web server allows users to issue a series of patterns, which are subsequently deployed across the entire network.
 
 ## Table of Contents
 
@@ -56,6 +56,6 @@ List the main features of your project, such as:
 - **IMPORTANT NB:**--->**Before connecting the device to your laptop make sure the device is OFF and connect it to the USB port next to the charging port,never the charging port**
 - Once connected check device manager on windows to verify that a serial com port device has been added.
 - On arduino with the project open select tools/port/COMx the com port associated with your device.
-- From tools open tools and click on ESP32 Skecth data upload, this will flash the WEB serveer files on to the file system on the ESP32S3, the blue led on the dev board should be lit blue while flashing.
+- From tools open tools and click on ESP32 Skecth data upload, this will flash the WEB server files on to the file system on the ESP32S3, the blue led on the dev board should be lit blue while flashing.
 - Once that is completed upload the applciation from the arduino IDE upload button.
 - To verify that programming succeded open the serial port of the device and chekc the logs as it should be displaying the logs in Wi-Fi Manager mode.
