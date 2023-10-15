@@ -3,14 +3,26 @@
 #include "Arduino.h"
 #include <FastLED.h>
 #include "../SystemSettings.h"
+#include "../commands/feqCommands.h"
+
+#ifndef SYSTEM_LED_BRIGHTNESS_DEFAULT
+#define SYSTEM_LED_BRIGHTNESS_DEFAULT 50
+#endif 
 
 typedef struct LedPatternAattributes{
 
     int patternActive;
     bool state;
-    bool receviedUpdate;
+    bool receivedUpdate;
 
 } LedPatternAttributes;
+
+typedef struct LedNodeUpdateAttributes{
+
+    bool receivedUpdate;
+    FeqCmd* cmd;
+
+} LedNodeUpdateAttributes;
 
 class LedStrip{
 
