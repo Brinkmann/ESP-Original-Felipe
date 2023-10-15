@@ -12,13 +12,13 @@
  * @note Libraries used and versions.
  * 
  * Used library        Version Path                                                                                         
- * SPIFFS              2.0.0   C:\Users\Felipe\AppData\Local\Arduino15\packages\esp32\hardware\esp32\2.0.11\libraries\SPIFFS
- * FS                  2.0.0   C:\Users\Felipe\AppData\Local\Arduino15\packages\esp32\hardware\esp32\2.0.11\libraries\FS    
- * ArduinoJson         6.21.3  C:\Users\Felipe\Documents\Arduino\libraries\ArduinoJson                                      
- * WiFi                2.0.0   C:\Users\Felipe\AppData\Local\Arduino15\packages\esp32\hardware\esp32\2.0.11\libraries\WiFi  
- * ESP Async WebServer 1.2.3   C:\Users\Felipe\Documents\Arduino\libraries\ESPAsyncWebServer                                
- * AsyncTCP            1.1.4   C:\Users\Felipe\Documents\Arduino\libraries\AsyncTCP                                         
- * FastLED             3.6.0   C:\Users\Felipe\Documents\Arduino\libraries\FastLED 
+ * SPIFFS              2.0.0   C:\Home\AppData\Local\Arduino15\packages\esp32\hardware\esp32\2.0.11\libraries\SPIFFS
+ * FS                  2.0.0   C:\Home\AppData\Local\Arduino15\packages\esp32\hardware\esp32\2.0.11\libraries\FS    
+ * ArduinoJson         6.21.3  C:\Home\Documents\Arduino\libraries\ArduinoJson                                      
+ * WiFi                2.0.0   C:\Home\AppData\Local\Arduino15\packages\esp32\hardware\esp32\2.0.11\libraries\WiFi  
+ * ESP Async WebServer 1.2.3   C:\Home\Documents\Arduino\libraries\ESPAsyncWebServer                                
+ * AsyncTCP            1.1.4   C:\Home\Documents\Arduino\libraries\AsyncTCP                                         
+ * FastLED             3.6.0   C:\Home\Documents\Arduino\libraries\FastLED 
  * 
  */
 
@@ -84,13 +84,21 @@ static void initFileStorage(void){
 
 static void initLedStrip(void){
 
-  if(device->webServer != nullptr){
+#if DEVICE_MODE_OPERATION == DEVICE_MODE_CONTROLLER
+  if(device->provisioned){
 
     static LedStrip ledStrip;
     device->ledStrip = &ledStrip;
     device->ledStrip->init();
 
   }
+#else
+
+  static LedStrip ledStrip;
+  device->ledStrip = &ledStrip;
+  device->ledStrip->init();
+
+#endif
 
 }
 
@@ -105,7 +113,7 @@ static void initWebServer(CredentialsType* cred){
 
 static void initWiFiManager(void){
 
-  WiFiManager wifiManager;
+  static WiFiManager wifiManager;
   device->wifiManager = &wifiManager;
   device->wifiManager->init();
   device->webServer = nullptr;
@@ -117,12 +125,14 @@ static void setDeviceControllerOperationMode(void){
   CredentialsType* cred = device->fileStorage->getCredentials();
 
   if(isDeviceProvisioned(cred)){
+
     log_i("FEQ operating as a controller.");
     log_i("FEQ Access point provisioned with: ");
     log_i("SSID:  %s , length = %d",cred->ssid,cred->ssidLength);
     log_i("Password: %s , length = %d",cred->pwrd,cred->pwrdLength);
     device->fileStorage->readFilesPatterns();
     initWebServer(cred);
+    device->provisioned = true;
 
   }
   else{
@@ -132,18 +142,31 @@ static void setDeviceControllerOperationMode(void){
           DEVICE_WIFI_MANAGER_SSID,
           DEVICE_WIFI_MANAGER_PWRD);
     initWiFiManager();
-    
+    device->provisioned = false;
+
   }
 
 }
 
 static void meshNetworkInit(void){
 
-  if(device->webServer != nullptr){
+#if DEVICE_MODE_OPERATION == DEVICE_MODE_CONTROLLER
+
+  if(device->provisioned){
+
     static MeshNetwork network;
     device->network = &network;
     device->network->init();
+
   }
+#else 
+
+    static MeshNetwork network;
+    device->network = &network;
+    device->network->init();
+
+#endif
+
 
 }
 
