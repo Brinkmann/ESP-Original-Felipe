@@ -8,9 +8,10 @@ This repository houses the firmware project developed using the Arduino framewor
 
 - [Features](#features)
 - [Materials](#materials)
-- [IDE Installation](#IDE installation)
-- [Libraries Installation](#Libraries installation)
+- [IDE_Installation](#IDE_Installation)
+- [Libraries_Installation](#Libraries_installation)
 - [Usage](#usage)
+- [DeviceModes](#DeviceModes)
 
 ## Features
 
@@ -26,7 +27,7 @@ List the main features of your project, such as:
 - ESP32-S3 N16R8 Development board.
 - WS2813-5V-RGB-LED-STRIP
 
-## IDE Installation
+## IDE_Installation
 
 - Download and install Arduino IDE version 1.8.15 https://www.arduino.cc/en/software/OldSoftwareReleases
 - Start Arduino and open the preferences window https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html
@@ -35,7 +36,7 @@ List the main features of your project, such as:
 - Open tools , Boards and select ESP32S3 Dev Module, keep board settings as default.
 - Install ESP32 file system uploader, it is well explained in this link, https://randomnerdtutorials.com/install-esp32-filesystem-uploader-arduino-ide
 
-## Libraries installation
+## Libraries_Installation
 
 - Open sketch tab and the library manager, install the following libraries with the corresponding versions.
 - FastLed version 3.6.0
@@ -59,3 +60,21 @@ List the main features of your project, such as:
 - From tools open tools and click on ESP32 Skecth data upload, this will flash the WEB server files on to the file system on the ESP32S3, the blue led on the dev board should be lit blue while flashing.
 - Once that is completed upload the applciation from the arduino IDE upload button.
 - To verify that programming succeded open the serial port of the device and chekc the logs as it should be displaying the logs in Wi-Fi Manager mode.
+
+# DeviceModes
+
+Since the source code for both node and controller devices is contained within this repo, in order to programmatically switch between node and controller mode, refer to DeviceModel.h where setting the DEVICE_MODE_OPERATION definition will set the appropriate code for each mode, note that the project needs to be recompiled when switching between modes, **also when the device is a node the file system upload step does not need to be performed.**
+
+```
+#ifndef DEVICE_MODE_CONTROLLER
+#define DEVICE_MODE_CONTROLLER 0
+#endif
+
+#ifndef DEVICE_MODE_NODE
+#define DEVICE_MODE_NODE 1
+#endif
+
+#ifndef DEVICE_MODE_OPERATION
+#define DEVICE_MODE_OPERATION DEVICE_MODE_CONTROLLER
+#endif
+```
