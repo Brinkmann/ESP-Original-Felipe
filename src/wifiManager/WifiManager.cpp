@@ -93,4 +93,5 @@ void WiFiManager::init(void){
     });
     server.serveStatic("/", SPIFFS, "/");
     server.begin();
+    log_i("Wi-Fi Mgr WEB server intialized successfully.");
 }

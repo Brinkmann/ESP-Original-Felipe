@@ -15,6 +15,7 @@
 #define FEQ_SERVER_BROADCAST_SSID 0
 #endif
 
+#if DEVICE_MODE_OPERATION == DEVICE_MODE_CONTROLLER
 
 class FeqWebServer{
 
@@ -24,5 +25,7 @@ class FeqWebServer{
     private:
 
 };
+
+#endif
 
 #endif
