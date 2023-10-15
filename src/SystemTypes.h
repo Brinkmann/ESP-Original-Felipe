@@ -31,19 +31,19 @@ typedef struct CredentialsType{
 }CredentialsType;
 
 #ifndef PATTERN_NAME_MAX_LENGTH
-#define PATTERN_NAME_MAX_LENGTH 16
+#define PATTERN_NAME_MAX_LENGTH 32
 #endif
 
 #ifndef PATTERN_PHASES_MAX_N
-#define PATTERN_PAHSES_MAX_N 16
+#define PATTERN_PHASES_MAX_N 32
 #endif
 
 #ifndef PATTERN_NODE_ACTIONS_MAX_N
-#define PATTERN_NODE_ACTIONS_MAX_N 16
+#define PATTERN_NODE_ACTIONS_MAX_N 32
 #endif
 
 #ifndef PATTERNS_MAX_SUPPORTED_N
-#define PATTERNS_MAX_SUPPORTED_N 16
+#define PATTERNS_MAX_SUPPORTED_N 32
 #endif
 
 typedef struct NodeAction{
@@ -66,7 +66,7 @@ typedef struct SystemPattern{
 
     char name[PATTERN_NAME_MAX_LENGTH];
     uint8_t nameLength;
-    PatternPhase phases[PATTERN_PAHSES_MAX_N];
+    PatternPhase phases[PATTERN_PHASES_MAX_N];
     uint8_t phasesCount;
     uint8_t duration;
 
