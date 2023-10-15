@@ -1,6 +1,8 @@
 {
   "idf.portWin": "COM5",
   "files.associations": {
-    "functional": "cpp"
+    "functional": "cpp",
+    "string_view": "cpp",
+    "regex": "cpp"
   }
 }

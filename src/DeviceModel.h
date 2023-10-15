@@ -31,6 +31,8 @@ typedef struct FeqDeviceModelType{
     WiFiManager* wifiManager;
     MeshNetwork* network;
     uint8_t mac[FEQ_DEVICE_MAC_LENGTH];
+    uint8_t meshId;
+    bool provisioned; 
 
 }FeqDeviceModelType;
 
