@@ -10,6 +10,8 @@
 #include "../SystemSettings.h"
 #include "../storage/FileStorage.h"
 
+#if DEVICE_MODE_OPERATION == DEVICE_MODE_CONTROLLER
+
 IPAddress localIPServer(192, 168, 4, 1);
 
 AsyncWebServer serverFeq(80);
@@ -18,11 +20,8 @@ FeqWebServer::FeqWebServer(){}
 
 extern volatile LedPatternAttributes ledPatternStrip;
 
-#if DEVICE_MODE_OPERATION == DEVICE_MODE_CONTROLLER
 
 extern FeqPatterns feqPatterns;
-
-#endif
 
 
 static uint8_t stationsConnected = 0;
@@ -58,7 +57,7 @@ void FeqWebServer::init(CredentialsType* cred){
 
 
     serverFeq.on("/patterns", HTTP_GET, [](AsyncWebServerRequest *request){
-        log_i("Yayyyy serving number of patterns : %d",feqPatterns.patternsCount);
+        log_i("Serving number of patterns : %d",feqPatterns.patternsCount);
         char response[50];
         sprintf(response,"Found=%d Patterns in system.");
         request->send(200, "text/plain", response);
@@ -100,7 +99,7 @@ void FeqWebServer::init(CredentialsType* cred){
                     log_d("Pattern request for: number = %d , state = %d",pattern,state);
                     ledPatternStrip.patternActive = pattern - 1;
                     ledPatternStrip.state = state;
-                    ledPatternStrip.receviedUpdate = true;
+                    ledPatternStrip.receivedUpdate = true;
                 }
             }
     });
@@ -156,3 +155,5 @@ void FeqWebServer::init(CredentialsType* cred){
     serverFeq.begin();
 
 }
+
+#endif
