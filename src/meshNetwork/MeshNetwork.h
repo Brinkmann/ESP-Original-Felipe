@@ -13,6 +13,7 @@ class MeshNetwork{
     private:
         void initEspNow(void);
         void addPeersToList(void);
+        void setDeviceId(void);
 
 };
 
