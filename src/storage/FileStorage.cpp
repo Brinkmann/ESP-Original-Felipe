@@ -17,6 +17,7 @@ extern FeqPatterns feqPatterns;
 
 
 FileStorage::FileStorage(){
+    jsonDoc = new DynamicJsonDocument(12800);
     memset(&feqPatterns,0,sizeof(feqPatterns));
     credentials.pwrdLength = 0;
     credentials.ssidLength = 0;
@@ -88,8 +89,8 @@ CRGB FileStorage::mapColourNameToColour(const char* colorName){
 
 void FileStorage::populateSystemPatterns(uint8_t patternIndex, File& file){
 
-    StaticJsonDocument<3072> jsonDoc;
-    DeserializationError error = deserializeJson(jsonDoc, file);
+    //StaticJsonDocument<6000> jsonDoc;
+    DeserializationError error = deserializeJson(*jsonDoc, file);
     if (error) {
         log_e("Failed to read patterns JSON file error = %d",error);
         file.close();
@@ -97,7 +98,7 @@ void FileStorage::populateSystemPatterns(uint8_t patternIndex, File& file){
     }
     SystemPattern* systemPattern = &feqPatterns.patterns[patternIndex];
     feqPatterns.patternsCount ++;
-    JsonObject root = jsonDoc.as<JsonObject>();
+    JsonObject root = (*jsonDoc).as<JsonObject>();
     for (JsonObject::iterator it = root.begin(); it != root.end(); ++it) {
         const char* rootKey = it->key().c_str();
         systemPattern->nameLength = strlen(rootKey) + 1;
@@ -171,17 +172,17 @@ void FileStorage::readFileCredentials(void){
         log_e("Failed to open credentials file");
         return;
     }
-    StaticJsonDocument<200> jsonDoc;
-    DeserializationError error = deserializeJson(jsonDoc, file);
+    //StaticJsonDocument<200> jsonDoc;
+    DeserializationError error = deserializeJson(*jsonDoc, file);
     if (error) {
         log_e("Failed to read JSON file");
         file.close();
         return;
     }
-    const char* SSID     = jsonDoc["SSID"];
-    const char* Password = jsonDoc["Password"]; 
-    uint8_t ssidLength     = measureJson(jsonDoc["SSID"]);
-    uint8_t passwordLength = measureJson(jsonDoc["Password"]);
+    const char* SSID     = (*jsonDoc)["SSID"];
+    const char* Password = (*jsonDoc)["Password"]; 
+    uint8_t ssidLength     = measureJson((*jsonDoc)["SSID"]);
+    uint8_t passwordLength = measureJson((*jsonDoc)["Password"]);
     file.close();
     credentials.pwrdLength = passwordLength - 1;
     for(uint8_t k = 0; k < credentials.pwrdLength; k++){

@@ -22,6 +22,7 @@ class FileStorage{
         bool isPatternFileNameValid(const char*);
         String readFileTxt(fs::FS &fs, const char * path);
         CredentialsType credentials;
+        DynamicJsonDocument* jsonDoc;
 
 };
 

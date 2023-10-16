@@ -145,7 +145,7 @@ static void displayPatternsAvailable(void){
   log_i("System patterns found = %d",feqPatterns.patternsCount);
   for(uint8_t k = 0; k < feqPatterns.patternsCount; k ++){
     const SystemPattern* const pattern = &feqPatterns.patterns[k];
-    log_i("name: %s , duration: %d Secs , phasesCount %d",
+    log_d("name: %s , duration: %d Secs , phasesCount %d",
         pattern->name,
         pattern->duration,
         pattern->phasesCount);
