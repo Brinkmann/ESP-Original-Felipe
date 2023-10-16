@@ -17,7 +17,7 @@ patternsBtn.addEventListener("click", onPatternsPressed);
 settingsBtn.addEventListener("click", onSettingsPressed);
 
 const defaultNumberOfPatternsToDisplay = 8;
-let numberOfPatternsDefault = defaultNumberOfPatternsToDisplay;
+let numberOfPatternsDefault = 0;
 
 performBlockingReuqestForPatterns();
 
@@ -28,6 +28,7 @@ function performBlockingReuqestForPatterns() {
     xhr.send();
     if (xhr.status === 200) {
       console.log("Received data:", xhr.responseText);
+      const responseText = xhr.responseText;
       const match = responseText.match(/\b\d{1,2}\b/);
       const foundNumber = match ? parseInt(match[0], 10) : null;
       if (foundNumber !== null && foundNumber >= 1 && foundNumber <= 16) {
@@ -37,6 +38,7 @@ function performBlockingReuqestForPatterns() {
         console.log(
           "Number not found in the string or out of range (1 to 16)."
         );
+        numberOfPatternsDefault = defaultNumberOfPatternsToDisplay;
       }
     } else {
       console.error("Request failed with status:", xhr.status);
@@ -165,7 +167,6 @@ function createRow(rowNumber) {
 }
 
 function createPatternsTable() {
-  const numberOfPatternsDefault = 8;
   table.style.width = "100%";
 
   table.classList.add("patterns-page");

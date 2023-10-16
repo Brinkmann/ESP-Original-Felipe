@@ -59,7 +59,7 @@ void FeqWebServer::init(CredentialsType* cred){
     serverFeq.on("/patterns", HTTP_GET, [](AsyncWebServerRequest *request){
         log_i("Serving number of patterns : %d",feqPatterns.patternsCount);
         char response[50];
-        sprintf(response,"Found=%d Patterns in system.");
+        sprintf(response,"Found=%d Patterns in system.",feqPatterns.patternsCount);
         request->send(200, "text/plain", response);
     });
 
