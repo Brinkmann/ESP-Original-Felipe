@@ -49,8 +49,8 @@ static void fillStrip(const CRGB colour){
 
   for(uint8_t k = 0; k < RGB_LED_STRIP_NUMBER_OF_LEDS; k ++){
     leds[k] = colour;
+    FastLED.show();
   }
-  FastLED.show();
 
 }
 
