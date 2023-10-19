@@ -6,7 +6,7 @@
 #include "../commands/feqCommands.h"
 
 #ifndef SYSTEM_LED_BRIGHTNESS_DEFAULT
-#define SYSTEM_LED_BRIGHTNESS_DEFAULT 50
+#define SYSTEM_LED_BRIGHTNESS_DEFAULT 255
 #endif 
 
 typedef struct LedPatternAattributes{
