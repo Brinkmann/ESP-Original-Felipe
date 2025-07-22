@@ -15,8 +15,6 @@ This repository houses the firmware project developed using the Arduino framewor
 
 ## Features
 
-List the main features of your project, such as:
-
 - Wi-Fi Access point.
 - Web Server.
 - ESP-NOW Mesh network implementation.
